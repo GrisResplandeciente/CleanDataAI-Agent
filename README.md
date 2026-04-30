@@ -1,29 +1,35 @@
 # CleanDataAI Agent
 
-CleanDataAI Agent es una plataforma integral diseñada para el perfilamiento automatizado y la limpieza avanzada de conjuntos de datos. Esta solucion permite a ingenieros y analistas de datos optimizar el procesamiento de informacion mediante una arquitectura moderna, garantizando la integridad y calidad de los datos para su posterior analisis o modelado.
+CleanDataAI Agent es una plataforma web integral diseñada para automatizar el flujo ETL (Extracción, Transformación y Carga) y el análisis avanzado de conjuntos de datos comerciales. Está enfocada especialmente en el procesamiento de transacciones de e-commerce y ventas a través de redes sociales (Instagram, Facebook, entre otras). 
 
-## Stack Tecnologico
+Esta solución permite a ingenieros y equipos de datos optimizar el procesamiento de información mediante una arquitectura moderna, aplicando algoritmos de Machine Learning y garantizando la integridad de los datos para generar insights de negocio de forma automática.
 
-- Backend: Python (FastAPI, Pandas, NumPy)
+## Stack Tecnológico
+
+- Backend: Python (FastAPI, Pandas, NumPy, Scikit-learn)
 - Frontend: React con TypeScript
-- Gestion de dependencias: Pip, NPM
-- Entorno de desarrollo: Linux / Windows (PowerShell)
+- Gestión de dependencias: pip, npm
+- Entorno de desarrollo: Linux / Windows
 
-## Caracteristicas Principales
+## Características Principales
 
-- Perfilamiento de Datos: Generacion automatica de estadisticas descriptivas y diagnostico de calidad de datos.
-- Limpieza Automatizada: Modulos para el tratamiento de valores nulos, eliminacion de duplicados y normalizacion de tipos de datos.
-- Interfaz Profesional: Panel de control desarrollado en React para la gestion visual de flujos de trabajo.
-- Arquitectura Modular: Codigo estructurado para facilitar la escalabilidad y la integracion de nuevos algoritmos de procesamiento.
+- Ingesta Multiformato: Interfaz drag-and-drop intuitiva que soporta la carga de archivos CSV, Excel (XLSX, XLS) y JSON (hasta 50MB).
+- Limpieza y Estandarización Inteligente: Módulos automatizados para el tratamiento de valores nulos, eliminación de duplicados, normalización de formatos de fecha y extracción/unificación de divisas a una moneda base (ej. CLP).
+- Detección de Anomalías (Machine Learning): Implementación de Isolation Forest para la identificación algorítmica de outliers y comportamientos atípicos en las transacciones.
+- Inteligencia de negocios Automatizado: Procesamiento de datos limpios para la generación de un Dashboard interactivo en HTML y la exportación de documentos PDF listos para la toma de decisiones:
+  - Reporte Narrativo.
+  - Reporte de Perfilado.
+  - Detalle de Limpieza.
+- Arquitectura Modular: Código estructurado en el backend (API REST) y frontend para facilitar la escalabilidad y la futura integración de nuevos modelos predictivos.
 
 ## Estructura del Proyecto
 
-- /app: Nucleo de la logica de negocio, servicios y endpoints de la API (Python/FastAPI).
-- /frontend: Interfaz de usuario y componentes de visualizacion (React/TypeScript).
-- /data: Directorio destinado al almacenamiento de datasets de prueba y resultados procesados.
-- /tests: Implementacion de pruebas unitarias y validacion de procesos.
+- /app: Núcleo de la lógica de negocio, servicios, algoritmos de limpieza y endpoints de la API (Python/FastAPI).
+- /frontend: Interfaz de usuario, manejo de estados de carga y componentes de visualización (React/TypeScript).
+- /data: Directorio destinado al almacenamiento temporal de datasets de prueba y resultados procesados.
+- /tests: Implementación de pruebas unitarias y validación del flujo de procesamiento.
 
-## Instalacion y Configuracion
+## Instalación y Configuración
 
 ### Backend
 
@@ -39,12 +45,12 @@ CleanDataAI Agent es una plataforma integral diseñada para el perfilamiento aut
 
 1. Acceder al directorio: cd frontend
 2. Instalar dependencias: npm install
-3. Iniciar la aplicacion: npm run dev
+3. Iniciar la aplicación: npm run dev
 
-## Informacion de Contacto
+## Información de Contacto
 
-Daniel Abraham Sebastian Arias Arias
-Ingeniero en Informatica | Tecnico Analista Programador
+Daniel Abraham Sebastián Arias Arias
+Ingeniero en Informática | Técnico Analista Programador
 
 - GitHub: https://github.com/GrisResplandeciente
-- Correo electronico: arias.arias.daniel@outlook.com
+- Correo electrónico: arias.arias.daniel@outlook.com
