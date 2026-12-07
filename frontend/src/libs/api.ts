@@ -1,4 +1,4 @@
-// src/libs/api.ts
+// frontend/src/libs/api.ts
 const API = import.meta.env.VITE_API_BASE ?? "http://127.0.0.1:8000";
 
 /** Wrapper con credentials y manejo de Content-Type.
@@ -53,12 +53,32 @@ export const logout = () => http<{ ok: true }>("/api/auth/logout", { method: "PO
 
 export const me = () => http<{ user: User }>("/api/auth/me");
 
+/** ✅ NUEVO: Registro local con plan (demo, sin pasarela) */
+export const register = (payload: { email: string; name?: string; plan?: string }) =>
+  http<{ ok: true; user: NonNullable<User> }>("/api/auth/register", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+
+/** ✅ NUEVO: Cambiar plan del usuario logueado (simula upgrade/downgrade) */
+export const setPlan = (plan: string) =>
+  http<{ ok: true; user: NonNullable<User> }>("/api/auth/set-plan", {
+    method: "POST",
+    body: JSON.stringify({ plan }),
+  });
+
 /** Aliases (compat) */
 export const authRequestLogin = (email: string, name = "") => requestMagic(email, name);
 export const authVerifyToken = (token: string) => verifyMagic({ token });
 export const authVerifyOtp = (email: string, code: string) => verifyMagic({ email, code });
 export const authLogout = () => logout();
 export const authMe = () => me();
+
+/** ✅ Aliases nuevos */
+export const authRegister = (payload: { email: string; name?: string; plan?: string }) =>
+  register(payload);
+
+export const authSetPlan = (plan: string) => setPlan(plan);
 
 /* ======================== API de procesos ======================== */
 
@@ -75,7 +95,28 @@ export async function uploadFile(file: File) {
   return res.json();
 }
 
+/** Nuevo: modo multicanal (varios archivos a la vez) */
+export async function uploadMultiFiles(files: File[]) {
+  const fd = new FormData();
+  for (const f of files) {
+    fd.append("files", f);
+  }
+  const res = await fetch(API + "/api/process/multi", {
+    method: "POST",
+    credentials: "include",
+    body: fd,
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
 export const getStatus = (id: string) => http(`/api/status/${id}`);
+
+export const requestDashboard = (id: string) =>
+  http<{ ok: boolean; message?: string }>(
+    `/api/process/${encodeURIComponent(id)}/dashboard`,
+    { method: "POST" }
+  );
 
 /** Construye URL a artefactos protegidos por el backend.
  * Si recibe "runs/<id>/artifacts/<name>", lo mapea a "/api/artifacts/<id>/<name>".
@@ -85,7 +126,9 @@ export function artifactUrl(rel: string) {
   const m = clean.match(/^runs\/([^/]+)\/artifacts\/([^/]+)$/i);
   if (m) {
     const [, pid, name] = m;
-    return `${API}/api/artifacts/${encodeURIComponent(pid)}/${encodeURIComponent(name)}`;
+    return `${API}/api/artifacts/${encodeURIComponent(pid)}/${encodeURIComponent(
+      name
+    )}`;
   }
   return `${API}/${clean}`;
 }
@@ -102,3 +145,19 @@ export const getHistory = (id: string, limit?: number) =>
   http<{ items: any[]; count: number }>(
     `/api/history/${encodeURIComponent(id)}${limit ? `?limit=${limit}` : ""}`
   );
+
+/* ======================== Help / Soporte ======================== */
+
+export type HelpPayload = {
+  name: string;
+  email: string;
+  category: "queja" | "sugerencia" | "comentario" | "ayuda" | string;
+  subject?: string;
+  message: string;
+};
+
+export const sendHelpRequest = (payload: HelpPayload) =>
+  http<{ ok: boolean }>("/api/help", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
