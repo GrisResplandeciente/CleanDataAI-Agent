@@ -6,3 +6,10 @@ env/
 runs/
 pytest_cache/
 .DS_Store
+
+.env
+runs/
+app/data/users.json
+data/users.json
+frontend.zip
+codigo_completo.txt
