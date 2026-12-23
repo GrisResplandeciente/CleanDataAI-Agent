@@ -71,7 +71,7 @@ npm run dev
 ```
 ### Información de Contacto
 
-Daniel Abraham Sebastián Arias Arias
+Daniel Abraham Sebastián Arias Arias 
 Ingeniero en Informática
 
 - GitHub: https://github.com/GrisResplandeciente
