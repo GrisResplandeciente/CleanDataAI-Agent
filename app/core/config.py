@@ -101,7 +101,7 @@ HISTORY_PUBLIC: bool = _as_bool(os.getenv("HISTORY_PUBLIC", "1"), default=True)
 # ------------------------------
 GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
 # Modelo recomendado: Llama 3 70B (más inteligente)
-GROQ_MODEL: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 # Verificación de seguridad en consola al iniciar
 if not GROQ_API_KEY:

@@ -30,7 +30,7 @@ def _get_groq_client():
 # ==========================================
 # 2. HELPER DE LLAMADA A API (NUEVO)
 # ==========================================
-def _query_groq(context_text: str, instruction: str, max_tokens: int = 150) -> str:
+def _query_groq(context_text: str, instruction: str, max_tokens: int = 1024) -> str:
     """
     context_text: texto con los datos (KPIs, resúmenes de gráficos, etc.).
     instruction: reglas de estilo / rol del analista (system prompt).
@@ -63,15 +63,20 @@ def _query_groq(context_text: str, instruction: str, max_tokens: int = 150) -> s
             messages=messages,
             model=GROQ_MODEL,
             temperature=0.4,
-            max_tokens=max_tokens,
+            max_tokens=max(max_tokens, 1024),
+            extra_body={"reasoning_effort": "low"},
         )
 
-        return chat_completion.choices[0].message.content.strip()
+        content = (chat_completion.choices[0].message.content or "").strip()
+        if not content:
+            print(f"[Groq] Respuesta vacía (finish_reason={chat_completion.choices[0].finish_reason})")
+            return "No se pudo generar el texto con IA."
+
+        return content
 
     except Exception as e:
         print(f"Error llamando a Groq: {e}")
         return "No se pudo generar el texto con IA."
-
 
 # ==========================================
 # 3. HELPERS NUMÉRICOS
