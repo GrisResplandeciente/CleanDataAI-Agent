@@ -235,25 +235,36 @@ def _parse_money_value(val: Any) -> Tuple[float | None, str | None]:
 def _clean_money_columns(df: pd.DataFrame) -> Tuple[pd.DataFrame, List[str]]:
     out = df.copy()
     new_cols = []
-    money_pattern = re.compile(r"[\$\€\£]|USD|EUR|CLP|MXN|ARS", re.IGNORECASE)
+    money_pattern = re.compile(r"[\$€£]|USD|EUR|CLP|MXN|ARS", re.IGNORECASE)
 
     for col in out.columns:
-        if pd.api.types.is_numeric_dtype(out[col]): continue
-        
+        if pd.api.types.is_numeric_dtype(out[col]):
+            continue
+
         sample = out[col].dropna().astype(str).head(20)
-        if sample.empty: continue
-        
-        if sample.apply(lambda x: bool(money_pattern.search(x))).mean() > 0.3:
-            parsed = out[col].apply(_parse_money_value)
-            col_num = f"{col}_numerico"
-            out[col_num] = parsed.apply(lambda x: x[0])
-            
-            divisas = parsed.apply(lambda x: x[1])
-            if divisas.notna().any():
-                col_div = f"{col}_divisa"
-                out[col_div] = divisas
-                new_cols.append(col_div)
-            new_cols.append(col_num)
+        if sample.empty:
+            continue
+
+        # Evita procesar columnas de código de divisa sin números (ej: "CLP", "USD")
+        has_currency = sample.apply(lambda x: bool(money_pattern.search(x))).mean() > 0.3
+        has_digits = sample.apply(lambda x: bool(re.search(r"\d", x))).mean() > 0.3
+        if not (has_currency and has_digits):
+            continue
+
+        parsed = out[col].apply(_parse_money_value)
+        nums = parsed.apply(lambda x: x[0])
+        if not nums.notna().any():
+            continue
+
+        col_num = f"{col}_numerico"
+        out[col_num] = nums
+
+        divisas = parsed.apply(lambda x: x[1])
+        if divisas.notna().any():
+            col_div = f"{col}_divisa"
+            out[col_div] = divisas
+            new_cols.append(col_div)
+        new_cols.append(col_num)
 
     return out, new_cols
 
