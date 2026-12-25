@@ -206,6 +206,9 @@ ONTO: Dict[str, List[str]] = {
     "categórica": ["categoría","category","tipo","clase","segmento","producto","cliente",
                    "departamento","ciudad","estado","moneda","brand","region","región","prioridad","canal"],
     "geo": ["lat","latitude","lon","longitud","long","lng","geo","coordinates"],
+    "categórica": ["categoría","category","tipo","clase","segmento","producto","cliente",
+               "departamento","ciudad","estado","moneda","brand","region","región",
+               "prioridad","canal","origen","source","metodo_pago"],
 }
 
 def _name_role_similarity(name: str, model) -> Dict[str, float]:
@@ -337,7 +340,7 @@ def infer_semantics(df_raw: pd.DataFrame) -> Schema:
 
         # candidatos
         s_fecha = w_name*sims.get("fecha",0) + w_val*date_score
-        s_mon   = w_name*sims.get("métrica_monetaria",0) + w_val*money_score + w_cons*min(1.0, num_ratio+0.25*pct_score)
+        s_mon   = (w_name*sims.get("métrica_monetaria",0) + w_val*money_score + w_cons*min(1.0, num_ratio+0.25*pct_score)) if num_ratio > 0.3 else 0.0
         s_num   = w_name*sims.get("métrica_numérica",0) + w_val*num_ratio
         s_bool  = w_name*sims.get("bool",0) + w_val*bool_score
         s_id    = (0.25 if "id" in name else 0.0) + (0.6 if (nunique >= n*0.98) else 0.0) + (0.2 if code_like else 0.0)
