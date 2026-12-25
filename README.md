@@ -78,7 +78,8 @@ Esta solución optimiza la limpieza y validación de planillas mediante una arqu
 ### 1. Clonar el repositorio
 
 ```bash
-git clone [https://github.com/GrisResplandeciente/CleanDataAI-Agent.git](https://github.com/GrisResplandeciente/CleanDataAI-Agent.git)
+git clone https://github.com/GrisResplandeciente/CleanDataAI-Agent.git](https://github.com/GrisResplandeciente/CleanDataAI-Agent.git
+
 cd CleanDataAI-Agent
 ```
 
